@@ -9,6 +9,16 @@
 bundle/
 **/ansible/.vault-pass
 **/inventory/host_vars/
+**/inventory/*.local.yml
+**/inventory/prod*
+# Mật khẩu Ansible Vault, khóa SSH, cấu hình SSH riêng
+*.vault-pass
+.vault_pass*
+vault-pass*
+id_rsa*
+id_ed25519*
+ssh_config
+*.ppk
 
 # Ansible
 *.retry

@@ -30,7 +30,8 @@ log_dir: /logs/vault
 
 vault_port: 8200
 vault_cluster_port: 8201
-vault_cluster_name: app
+# Tên cụm (cluster_name, O= trong chứng chỉ); đổi qua VAULT_CLUSTER_NAME trong .env (mặc định app).
+vault_cluster_name: "{{ lookup('ansible.builtin.env', 'VAULT_CLUSTER_NAME') | default('app', true) }}"
 # Tên đưa thêm vào chứng chỉ (tùy chọn), vd vault.noibo nếu có DNS nội bộ.
 vault_hostname: "{{ lookup('ansible.builtin.env', 'VAULT_HOSTNAME') }}"
 # Hạn chứng chỉ: CA 10 năm, chứng chỉ Vault 2 năm (gia hạn: xóa vault.crt rồi chạy lại cài đặt).

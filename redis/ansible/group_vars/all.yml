@@ -99,7 +99,8 @@ redis_sentinel_monitor_password: "{{ lookup('ansible.builtin.env', 'REDIS_SENTIN
 redis_sentinel_password: "{{ lookup('ansible.builtin.env', 'REDIS_SENTINEL_PASSWORD') }}"
 redis_exporter_password: "{{ lookup('ansible.builtin.env', 'REDIS_EXPORTER_PASSWORD') }}"
 
-redis_app_user: app
+# Tên người dùng Redis của ứng dụng; đổi qua REDIS_APP_USER trong .env (mặc định app).
+redis_app_user: "{{ lookup('ansible.builtin.env', 'REDIS_APP_USER') | default('app', true) }}"
 redis_repl_user: replicator
 redis_sentinel_monitor_user: sentinel-monitor
 redis_exporter_user: exporter
